@@ -1,0 +1,4 @@
+include = ["/workspace/common/main"]
+packages = ["rn.terrarium", "rn.warren", "nx.browsh", "nx.age", "nx.gnupg", "nx.sops"]
+
+[env]
