@@ -28,15 +28,15 @@
       targets = {
         "x86_64-linux" = {
           name = "x86_64-unknown-linux-gnu";
-          hash = "sha256-qQU0qbHNyp6o37yFL/dao7hjGE/jN5bTRtcvsGH/3dE=";
+          hash = "sha256-7uCnb1PQO5rbMKExa1Ij54tLOH4umDvHV1aJHCEQInw=";
         };
         "aarch64-linux" = {
           name = "aarch64-unknown-linux-gnu";
-          hash = "sha256-HlM18Oqxjo1KFFWXc7sLlGdu3nmfrD4u4J/SCTjZDS4=";
+          hash = "sha256-DoRYMZPnvdKPtjJ9CDGj8Ou7zbcBaM+yEcDN72mcBEQ=";
         };
         "aarch64-darwin" = {
           name = "aarch64-apple-darwin";
-          hash = "sha256-TpXDVihjcv8gsfSxkAysq0tYaZq8QGBw7/3yNvP3XG8=";
+          hash = "sha256-f60vWVbUoGdF4VL1UVKKL+wKj3N/Zp3jGpPSA/FKqhA=";
         };
       };
       forAllSystems = f: nixpkgs.lib.genAttrs systems (system:
@@ -47,10 +47,10 @@
           target = targets.${system};
           crawlbergBin = pkgs.stdenv.mkDerivation {
             pname = "crawlberg";
-            version = "2.1.1";
+            version = "2.2.0";
 
             src = pkgs.fetchurl {
-              url = "https://github.com/xberg-io/crawlberg/releases/download/v2.1.1/crawlberg-cli-${target.name}.tar.gz";
+              url = "https://github.com/xberg-io/crawlberg/releases/download/v2.2.0/crawlberg-cli-${target.name}.tar.gz";
               inherit (target) hash;
             };
 
@@ -81,7 +81,7 @@
           crawlberg = if pkgs.stdenv.hostPlatform.isLinux then
             pkgs.buildFHSEnv {
               pname = "crawlberg";
-              version = "2.1.1";
+              version = "2.2.0";
               executableName = "crawlberg";
               targetPkgs = _: [ crawlbergBin ];
               runScript = "${crawlbergBin}/bin/crawlberg";
